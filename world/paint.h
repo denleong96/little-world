@@ -4,7 +4,7 @@
 /* two whole pictures: one is drawn while the other goes out to the screen by itself */
 static uint16_t pb[2][SCR * SCR] __attribute__((aligned(4))) PLAT_POOL;
 static uint16_t *px_ = pb[0];
-static inline uint16_t swap16(uint32_t c) { return (uint16_t)((c >> 8 & 255u) | (c & 255u) << 8); }
+static inline __attribute__((always_inline)) uint16_t swap16(uint32_t c) { return (uint16_t)((c >> 8 & 255u) | (c & 255u) << 8); }
 static float X_x, X_y, X_a = 1.0f, X_b, X_c, X_d = 1.0f;    /* the transform: x' = a x + c y + x, y' = b x + d y + y */
 static float P_al = 1.0f, P_night, P_rain;
 static int P_raw;                       /* 1: a light of its own (lamps, stars): the hour does not dim it */
@@ -28,7 +28,7 @@ static void at0(void) { X_x = L_x; X_y = L_y; X_b = X_c = 0.0f; X_a = X_d = L_z;
 
 static int32_t lt_r, lt_g, lt_b, lt_a, lt_w; /* the hour's light, 1/256 */
 static float lt_n = -1.0f, lt_rn = -1.0f;
-static uint32_t lit(uint32_t rgb)       /* -> r5 g6 b5 */
+PLAT_RAM_CODE __attribute__((noinline)) static uint32_t lit(uint32_t rgb)       /* -> r5 g6 b5 */
 {
     int32_t r = (int32_t)(rgb >> 16), g = (int32_t)(rgb >> 8 & 255u), b = (int32_t)(rgb & 255u);
     if (!P_raw) {
@@ -48,7 +48,7 @@ static uint32_t lit(uint32_t rgb)       /* -> r5 g6 b5 */
     }
     return (uint32_t)(r >> 3) << 11 | (uint32_t)(g >> 2) << 5 | (uint32_t)(b >> 3);
 }
-static inline void blend(uint16_t *p, uint32_t c, uint32_t a)   /* a 0..32 */
+static inline __attribute__((always_inline)) void blend(uint16_t *p, uint32_t c, uint32_t a)   /* a 0..32 */
 {
     uint32_t d = swap16(*p), x, y;
     x = (d | d << 16) & 0x07E0F81Fu;
@@ -57,7 +57,7 @@ static inline void blend(uint16_t *p, uint32_t c, uint32_t a)   /* a 0..32 */
     *p = swap16((x | x >> 16) & 0xFFFFu);
 }
 /* a run of one colour, two pixels at a time */
-static inline void run_(uint16_t *p, int32_t n, uint32_t c2)
+static inline __attribute__((always_inline)) void run_(uint16_t *p, int32_t n, uint32_t c2)
 {
     uint32_t *q;
     if (n <= 0) return;
@@ -68,7 +68,7 @@ static inline void run_(uint16_t *p, int32_t n, uint32_t c2)
 }
 /* one screen row from its two half rows' spans, in 1/256 pixel: whole pixels in a run, soft ones at the ends */
 static int32_t P_a, C_l, C_r = SCR * 256;       /* how solid, 0..32; the clip */
-static void row2(uint16_t *row, int32_t l0, int32_t r0, int32_t l1, int32_t r1, uint32_t c, uint32_t c2)
+PLAT_RAM_CODE __attribute__((noinline)) static void row2(uint16_t *row, int32_t l0, int32_t r0, int32_t l1, int32_t r1, uint32_t c, uint32_t c2)
 {
     int32_t x, x1, s0, s1, lo, hi;
     if (l0 < C_l) l0 = C_l;
@@ -95,10 +95,11 @@ static void row2(uint16_t *row, int32_t l0, int32_t r0, int32_t l1, int32_t r1, 
         x = s1; s0 = x1;
     }
 }
-static inline int32_t fx(float v) { return (int32_t)(v * 256.0f); }
-static void el(float cx, float cy, float rx, float ry, float rot, uint32_t rgb)
+static inline __attribute__((always_inline)) int32_t fx(float v) { return (int32_t)(v * 256.0f); }
+PLAT_RAM_CODE __attribute__((noinline)) static void el(float cx, float cy, float rx, float ry, float rot, uint32_t rgb)
 {
-    float c = rot != 0.0f ? fm_cosf(rot) : 1.0f, s = rot != 0.0f ? fm_sinf(rot) : 0.0f;
+    float c = 1.0f, s = 0.0f;
+    if (rot != 0.0f) { c = fm_cosf(rot); s = fm_sinf(rot); }
     float ux = rx * c, uy = rx * s, vx = -ry * s, vy = ry * c;
     float Ux = X_a * ux + X_c * uy, Uy = X_b * ux + X_d * uy, Vx = X_a * vx + X_c * vy, Vy = X_b * vx + X_d * vy;
     float X = X_a * cx + X_c * cy + X_x, Y = X_b * cx + X_d * cy + X_y;
@@ -132,7 +133,7 @@ static void el(float cx, float cy, float rx, float ry, float rot, uint32_t rgb)
 }
 /* a convex shape: each edge walked once down its half rows */
 static int32_t pl_l[SCR * 2], pl_r[SCR * 2];
-static void poly(const float *p, uint32_t n, uint32_t rgb)      /* convex, x y pairs */
+PLAT_RAM_CODE __attribute__((noinline)) static void poly(const float *p, uint32_t n, uint32_t rgb)      /* convex, x y pairs */
 {
     float q[32], lo = 1e9f, hi = -1e9f, xl = 1e9f, xr = -1e9f;
     int32_t y, h0, h1;

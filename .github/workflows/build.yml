@@ -36,7 +36,7 @@ jobs:
           ls -l "$W/build"; } 2>&1 | tee out/build-log.txt || echo "BUILD FAILED" | tee -a out/build-log.txt
           v=$(cat VERSION); cd "$RUNNER_TEMP/base"; W="$GITHUB_WORKSPACE/world"; O="$GITHUB_WORKSPACE/out"
           p=$(ls "$W"/build/*.fwsc 2>/dev/null | head -1) && [ -n "$p" ] && { .venv/bin/python tools/make_site.py "$W" "$p" "$v" /tmp/site && .venv/bin/python "$GITHUB_WORKSPACE/tools/one_file.py" /tmp/site "$O/Install Little World on the FM-1.html" && cp "$p" "$O/"; } 2>&1 | tee -a "$O/build-log.txt"
-          for f in $(find "$W/build" -name '*.elf' -o -name '*.map' | head -4); do cp "$f" "$O/"; done; T=.toolchain/jieli/toolchain/bin; ls $T | head -50 >> "$O/build-log.txt" || true
+          for f in $(find "$W/build" -name '*.elf' -o -name '*.map' | head -4); do cp "$f" "$O/"; done; D=$(find -L .toolchain/jieli -name '*objdump*' -type f 2>/dev/null | head -1); echo "objdump: $D" >> "$O/build-log.txt"; "$D" -d "$W/build/littleworld.elf" > "$O/code.txt" 2>> "$O/build-log.txt" || true
       - name: Hand the results over on their own branch
         if: always()
         run: |
