@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 /* Little World for the M-VAVE FM-1: a farm and a road for a two year old. The keyboard is a map: the left keys wake
  * what is on the left of the screen. No menus, no words, no wrong key. */
+#ifdef PLAT_HOST
 #include <string.h>
+#endif
 #include "app.h"
 #include "fastmath.h"
 void scr_send(const uint16_t *px);        /* app.c: a whole picture to the screen, which goes out by itself */
