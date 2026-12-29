@@ -68,6 +68,16 @@ static inline __attribute__((always_inline)) void run_(uint16_t *p, int32_t n, u
 }
 /* one screen row from its two half rows' spans, in 1/256 pixel: whole pixels in a run, soft ones at the ends */
 static int32_t P_a, C_l, C_r = SCR * 256;       /* how solid, 0..32; the clip */
+#define AI static inline __attribute__((always_inline))
+#if FM_CX
+AI float r_sqrt(float x) { return x <= 0.0f ? 0.0f : fm1_cx_sqrt(x); }
+#else
+AI float r_sqrt(float x) { return fm_sqrtf(x); }
+#endif
+AI float r_max(float a, float b) { return a > b ? a : b; }
+AI float r_min(float a, float b) { return a < b ? a : b; }
+AI float r_abs(float a) { return a < 0.0f ? -a : a; }
+AI float r_clamp(float v, float a, float b) { return v < a ? a : v > b ? b : v; }
 PLAT_RAM_CODE __attribute__((noinline)) static void row2(uint16_t *row, int32_t l0, int32_t r0, int32_t l1, int32_t r1, uint32_t c, uint32_t c2)
 {
     int32_t x, x1, s0, s1, lo, hi;
@@ -107,15 +117,15 @@ PLAT_RAM_CODE __attribute__((noinline)) static void el_(float cx, float cy, floa
     uint32_t full;
     if (H2 < 0.01f)
         return;
-    H = fm_sqrtf(H2);
+    H = r_sqrt(H2);
     if (Y + H < 0.0f || Y - H > 240.0f) return;
-    y0 = (int32_t)fm_floorf(fm_maxf(Y - H, 0.0f));
-    y1 = (int32_t)fm_floorf(fm_minf(Y + H + 1.0f, 240.0f));
+    y0 = (int32_t)(r_max(Y - H, 0.0f));
+    y1 = (int32_t)(r_min(Y + H + 1.0f, 240.0f));
     if (y0 >= y1) return;
-    w = fm_fabsf(Ux * Vy - Vx * Uy) / H;
+    w = r_abs(Ux * Vy - Vx * Uy) / H;
     sk = (Ux * Uy + Vx * Vy) / H2;
     {
-        float reach = w + fm_fabsf(sk) * H + 1.0f, ih = 1.0f / H2, d = (float)y0 + 0.25f - Y;
+        float reach = w + r_abs(sk) * H + 1.0f, ih = 1.0f / H2, d = (float)y0 + 0.25f - Y;
         if (X + reach < P_cl || X - reach > P_cr || (P_a = (int32_t)(P_al * 32.0f + 0.3f)) <= 0) return;
         C_l = (int32_t)(P_cl * 256.0f); C_r = (int32_t)(P_cr * 256.0f);
         col = lit(rgb);
@@ -123,8 +133,8 @@ PLAT_RAM_CODE __attribute__((noinline)) static void el_(float cx, float cy, floa
         for (y = y0; y < y1; y++, d += 1.0f) {
             float q0 = 1.0f - d * d * ih, e = d + 0.5f, q1 = 1.0f - e * e * ih, m = X + sk * d, o = X + sk * e;
             int32_t a = fx(m), b = a, g = fx(o), h = g;
-            if (q0 > 0.0f) { q0 = fm_sqrtf(q0) * w; a = fx(m - q0 + 4096.0f) - (4096 << 8); b = fx(m + q0 + 4096.0f) - (4096 << 8); }
-            if (q1 > 0.0f) { q1 = fm_sqrtf(q1) * w; g = fx(o - q1 + 4096.0f) - (4096 << 8); h = fx(o + q1 + 4096.0f) - (4096 << 8); }
+            if (q0 > 0.0f) { q0 = r_sqrt(q0) * w; a = fx(m - q0 + 4096.0f) - (4096 << 8); b = fx(m + q0 + 4096.0f) - (4096 << 8); }
+            if (q1 > 0.0f) { q1 = r_sqrt(q1) * w; g = fx(o - q1 + 4096.0f) - (4096 << 8); h = fx(o + q1 + 4096.0f) - (4096 << 8); }
             row2(px_ + y * SCR, a, b, g, h, col, full | (uint32_t)full << 16);
         }
     }
@@ -152,7 +162,7 @@ PLAT_RAM_CODE __attribute__((noinline)) static void poly_(const float *p, uint32
     }
     if (hi <= 0.0f || lo >= 240.0f || xr < P_cl || xl > P_cr || (P_a = (int32_t)(P_al * 32.0f + 0.3f)) <= 0) return;
     C_l = (int32_t)(P_cl * 256.0f); C_r = (int32_t)(P_cr * 256.0f);
-    h0 = (int32_t)(fm_maxf(lo, 0.0f)) * 2; h1 = ((int32_t)fm_minf(hi, 239.99f) + 1) * 2;
+    h0 = (int32_t)(r_max(lo, 0.0f)) * 2; h1 = ((int32_t)r_min(hi, 239.99f) + 1) * 2;
     for (y = h0; y < h1; y++) { pl_l[y] = 1 << 24; pl_r[y] = -(1 << 24); }
     for (i = 0; i < n; i++) {
         const float *a = q + 2 * i, *b = q + 2 * (i + 1u < n ? i + 1u : 0u), *t;
@@ -166,8 +176,8 @@ PLAT_RAM_CODE __attribute__((noinline)) static void poly_(const float *p, uint32
         if (e > h1) e = h1;
         if (k >= e) continue;
         dx = (b[0] - a[0]) / (b[1] - a[1]);
-        x = (int32_t)(fm_clampf(a[0] + ((float)k * 0.5f + 0.25f - a[1]) * dx, -4000.0f, 4000.0f) * 1024.0f);
-        st = (int32_t)(fm_clampf(dx, -4000.0f, 4000.0f) * 512.0f);
+        x = (int32_t)(r_clamp(a[0] + ((float)k * 0.5f + 0.25f - a[1]) * dx, -4000.0f, 4000.0f) * 1024.0f);
+        st = (int32_t)(r_clamp(dx, -4000.0f, 4000.0f) * 512.0f);
         for (; k < e; k++, x += st) {
             int32_t v = x >> 2;
             if (v < pl_l[k]) pl_l[k] = v;
