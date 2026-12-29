@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Little World</title>
+<meta name="claude:search" content="A playable toy synth for toddlers. An M-VAVE FM-1 drawn on screen, whose keys each wake a cartoon friend: elephant, cow, truck, car, dog, frog, duck and bird. The truck drives between a farm, a beach and snow. Knobs turn day to night and sun to rain. Every note fits. Works by touch, mouse or computer keyboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{--sky:#7fd0d8;--hill:#7fae4b;--ink:#2b2140;--card:#fffaf0;--red:#c93a28;--panel-lit:#fbb03b;--panel-lit-white:#fbcb3c;--panel-lit-black:#fbb03b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 "Nunito Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2","Nunito Sans",Arial,sans-serif;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1100px;margin:auto;padding:14px 16px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+h1{font-size:36px;font-weight:800}
+header p{margin:0;flex:1 1 14em}
+button{font:700 16px "Nunito Sans",Arial,sans-serif;min-height:44px;border:0;border-radius:22px;padding:0 20px;background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,.hit:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stage{background:linear-gradient(var(--sky) 55%,var(--hill) 55%);padding:0 12px 20px}
+.device{position:relative;width:min(100%,1040px,calc((100svh - 96px)*1.5625));min-width:300px;margin:auto;aspect-ratio:1000/640;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.device svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.device canvas{position:absolute;left:31.8%;top:9.6875%;width:20%;height:31.25%;background:#000;border-radius:2px}
+.hit{position:absolute;touch-action:none;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(43,33,64,.45);border-radius:4.4%/6.9%}
+.start[hidden]{display:none}
+.start button{font:800 26px "Baloo 2",Arial,sans-serif;min-height:68px;border-radius:34px;padding:0 40px;background:#fbb03b}
+.big .device{width:min(100%,calc(100svh - 96px),720px);aspect-ratio:1}
+.big .device svg{display:none}.big .device canvas{inset:0;width:100%;height:100%;border-radius:18px}.big .hit{display:none}
+#msg{color:#7a1d10;font-weight:700}
+</style>
+<header>
+  <h1>Little World</h1>
+  <p id="msg" role="status"></p>
+  <button id="big" type="button" aria-pressed="false">Big picture</button>
+</header>
+<div class="stage"><div class="device" id="device">
+  <svg id="panel" viewBox="0 0 1000 640" aria-hidden="true"></svg>
+  <canvas id="screen" width="480" height="480" role="img" aria-label="A farm, beach or snowy hill with an elephant, a cow, a truck, a car, a dog, a frog, a duck and a bird"></canvas>
+  <div id="controls"></div>
+  <div class="start" id="start"><button id="go" type="button">Switch on</button></div>
+</div></div>
+<style>
+main{background:var(--card);padding:28px 16px 40px}
+.in{max-width:1040px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:26px 40px}
+h2{font-size:24px;margin-bottom:8px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}dt{font-weight:700}dd{margin:0}
+main p{margin:0 0 8px}
+</style>
+<main><div class="in">
+<section><h2>Keys</h2><dl>
+<dt>White 1, 2</dt><dd>Elephant</dd><dt>3, 4</dt><dd>Cow</dd><dt>5, 6</dt><dd>Truck</dd><dt>7, 8</dt><dd>Car</dd><dt>9, 10</dt><dd>Dog</dd><dt>11, 12</dt><dd>Frog</dd><dt>13, 14</dt><dd>Duck</dd><dt>15, 16</dt><dd>Bird</dd><dt>Black</dt><dd>Stars</dd></dl>
+<p style="margin-top:8px">Tap for a hop. Hold to keep it going. Three quick taps for a trick.</p>
+<h2 style="margin-top:18px">Knobs</h2><dl>
+<dt>Knob 1</dt><dd>Day to night</dd><dt>Knob 2</dt><dd>Sun to rain, or snow</dd><dt>Knob 3</dt><dd>Slow to fast</dd><dt>Knob 4</dt><dd>Small to big</dd><dt>SELECT</dt><dd>Windmill, lighthouse, chimney</dd><dt>PRESETS</dt><dd>Shake the tree</dd><dt>ALGORITHM</dt><dd>Balloon</dd><dt>MASTER</dt><dd>Volume</dd></dl></section>
+<section><h2>Going places</h2>
+<p>Hold the truck for about two seconds and everyone sets off together: from the farm to the beach, then the snow, then home.</p>
+<h2 style="margin-top:18px">Things that stay done</h2>
+<p>Rain and the elephant's water grow the flowers. Shake the tree, then press the dog to eat what fell. The truck drops pumpkins, and the cow eats them. Playing at the beach builds a sandcastle; playing in the snow builds a snowman. It all resets after a sleep.</p>
+<h2 style="margin-top:18px">Surprises</h2>
+<p>Dog and duck together. Frog and truck together. Three taps on the cow at night. Hold the dog at night. A whole hand on the keys. Leave it alone for ten seconds, then two minutes.</p></section>
+<section><h2>On a computer</h2>
+<p>White keys are Q to I, then A to K. Black keys are 1 to 0. Drag a knob up or down, or scroll over it.</p>
+<h2 style="margin-top:18px">Volume limit</h2>
+<p>Hold FX and REC for three seconds (right-click holds a button down), then turn SELECT.</p></section>
+</div></main>
+<script>
+"use strict";
+{
+/*PANEL*/
+const WASM = "/*WASM*/";
+const $ = (i) => document.getElementById(i);
+const P = fm1Panel($("panel")), KEY = "little-world-store";
+let out = null, master = 2800, ac = null;
+const send = (m) => { if (out) out(m); };
+const say = (t) => { $("msg").textContent = t; };
+
+// one engine, run either in an audio worklet or on the page: the wasm is the whole firmware
+function makeEngine(post) {
+  let ex = null, sent = -1, wrote = -1;
+  const buf = () => ex.memory.buffer;
+  return {
+    async on(m) {
+      if (m.t === "load") {
+        const wasi = { clock_time_get: (a, b, o) => { new DataView(buf()).setBigUint64(o, 0n, true); return 0; },
+          fd_write: (a, b, c, o) => { new DataView(buf()).setUint32(o, 0, true); return 0; }, fd_prestat_get: () => 8 };
+        const any = (o) => new Proxy(o, { get: (t, k) => (k in t ? t[k] : () => 0) });
+        const r = await WebAssembly.instantiate(m.wasm, { wasi_snapshot_preview1: any(wasi), env: any({}) });
+        const e = r.instance.exports;
+        if (e._initialize) { ex = e; e._initialize(); }
+        ex = e;
+        for (const [o, b] of Object.entries(m.store)) {
+          const u = Uint8Array.from(b).subarray(0, e.web_store_max());
+          new Uint8Array(buf(), e.web_store(+o), u.length).set(u); e.web_store_set_len(+o, u.length);
+        }
+        wrote = e.web_store_writes(); e.web_master(m.master); e.web_boot(); this.up = true; post({ t: "ready" });
+      } else if (!this.up) return;
+      else if (m.t === "k") ex.web_keys(m.v >>> 0);
+      else if (m.t === "b") ex.web_buttons(m.v >>> 0);
+      else if (m.t === "e") ex.web_enc(m.r, m.v);
+      else if (m.t === "m") ex.web_master(m.v);
+    },
+    run(l, r, n) { ex.web_render(n); l.set(new Float32Array(buf(), ex.web_out_l(), n)); if (r) r.set(new Float32Array(buf(), ex.web_out_r(), n)); },
+    frame() {
+      const m = { t: "frame", b: ex.web_lit_buttons() >>> 0, k: ex.web_lit_keys() >>> 0, db: ex.web_dim_buttons() >>> 0, dk: ex.web_dim_keys() >>> 0 };
+      if (ex.web_blits() !== sent) { sent = ex.web_blits(); m.fb = new Uint16Array(buf(), ex.web_fb(), 57600).slice(); }
+      if (ex.web_store_writes() !== wrote) {
+        wrote = ex.web_store_writes(); m.store = {};
+        for (let o = 0; o < ex.web_nobj(); o++) { const n = ex.web_store_len(o); if (n >= 0) m.store[o] = [...new Uint8Array(buf(), ex.web_store(o), n)]; }
+      }
+      post(m);
+    }, up: false };
+}
+const WORKLET = makeEngine.toString() + `
+registerProcessor("lw", class extends AudioWorkletProcessor {
+  constructor() { super(); this.g = makeEngine((m) => this.port.postMessage(m)); this.last = 0; this.port.onmessage = (e) => this.g.on(e.data); }
+  process(i, o) {
+    if (!this.g.up) return true;
+    this.g.run(o[0][0], o[0][1], o[0][0].length);
+    if (currentTime - this.last >= 1 / 45) { this.last = currentTime; this.g.frame(); }
+    return true;
+  }
+});`;
+
+// the screen
+const small = document.createElement("canvas"); small.width = small.height = 240;
+const sc = small.getContext("2d"), img = sc.createImageData(240, 240), cx = $("screen").getContext("2d");
+function draw(fb) {
+  const d = img.data;
+  for (let i = 0; i < 57600; i++) {
+    const v = fb[i], p = ((v >> 8) | (v << 8)) & 65535, j = i * 4;
+    d[j] = (p >> 11) * 255 / 31; d[j + 1] = ((p >> 5) & 63) * 255 / 63; d[j + 2] = (p & 31) * 255 / 31; d[j + 3] = 255;
+  }
+  sc.putImageData(img, 0, 0);
+  const c = $("screen"), n = 240 * Math.max(1, Math.ceil(c.getBoundingClientRect().width * devicePixelRatio / 240 - .01));
+  if (c.width !== n) c.width = c.height = n;
+  cx.imageSmoothingEnabled = false; cx.drawImage(small, 0, 0, n, n);
+}
+let ready = null;
+function onMsg(m) {
+  if (m.t === "ready") ready();
+  else if (m.t === "frame") {
+    if (m.fb) draw(m.fb);
+    P.lights(m.b, m.k, m.db, m.dk);
+    if (m.store) try { localStorage.setItem(KEY, JSON.stringify(m.store)); } catch {}
+  }
+}
+
+// the controls: held by any number of fingers, mouse or the computer's keys
+const keysBy = new Map(), btnBy = new Map(), stuck = new Set();
+function sync() {
+  let k = 0, b = 0;
+  for (const v of keysBy.values()) k |= 1 << v;
+  for (const v of btnBy.values()) b |= 1 << v;
+  for (const v of stuck) b |= 1 << v;
+  send({ t: "k", v: k }); send({ t: "b", v: b });
+}
+function hit(c, name) {
+  const b = c.g.getBBox(), d = document.createElement("div");
+  d.className = "hit"; d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-label", name);
+  Object.assign(d.style, { left: b.x / 10 + "%", top: b.y / 6.4 + "%", width: b.width / 10 + "%", height: b.height / 6.4 + "%" });
+  d.addEventListener("contextmenu", (e) => e.preventDefault());
+  $("controls").append(d); c.hit = d; return d;
+}
+for (const k of Object.values(P.knobs)) {
+  const d = hit(k, k.name); let y = null, x = 0, acc = 0;
+  const show = () => k.ind.setAttribute("transform", `rotate(${k.angle} ${k.x} ${k.y})`);
+  const turn = (n) => {
+    if (!n) return;
+    if (k.role === "master") { master = Math.max(0, Math.min(4096, master + n * 64)); k.angle = -135 + 270 * master / 4096; send({ t: "m", v: master }); }
+    else { k.angle += n * 18; send({ t: "e", r: k.role, v: n }); }
+    show();
+  };
+  if (k.role === "master") { k.angle = -135 + 270 * master / 4096; show(); }
+  d.addEventListener("pointerdown", (e) => { d.setPointerCapture(e.pointerId); y = e.clientY; x = e.clientX; acc = 0; });
+  d.addEventListener("pointermove", (e) => {
+    if (y === null) return;
+    acc += y - e.clientY + e.clientX - x; y = e.clientY; x = e.clientX;
+    const s = k.role === "master" ? 3 : 9, n = Math.trunc(acc / s); acc -= n * s; turn(n);
+  });
+  for (const t of ["pointerup", "pointercancel"]) d.addEventListener(t, () => { y = null; });
+  d.addEventListener("wheel", (e) => { e.preventDefault(); turn(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+  d.addEventListener("keydown", (e) => { const n = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); turn(n); } });
+}
+for (const b of P.buttons) {
+  const d = hit(b, b.name);
+  d.addEventListener("pointerdown", (e) => {
+    if (e.button === 2) { stuck.has(b.bit) ? stuck.delete(b.bit) : stuck.add(b.bit); return sync(); }
+    d.setPointerCapture(e.pointerId); stuck.delete(b.bit); btnBy.set(e.pointerId, b.bit); sync();
+  });
+}
+const BL = PANEL_BLACK_K, WH = PANEL_WHITE_K;
+for (const n of [...WH, ...BL]) {
+  const d = hit(P.keys[n], P.keys[n].name);
+  d.addEventListener("pointerdown", (e) => { d.setPointerCapture(e.pointerId); keysBy.set(e.pointerId, n); sync(); });
+  d.addEventListener("pointermove", (e) => {          // a finger sliding along plays what it passes
+    if (!keysBy.has(e.pointerId)) return;
+    for (const k of [...BL, ...WH]) {
+      const r = P.keys[k].hit.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom) {
+        if (keysBy.get(e.pointerId) !== k) { keysBy.set(e.pointerId, k); sync(); }
+        return;
+      }
+    }
+  });
+}
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, (e) => { if (keysBy.delete(e.pointerId) | btnBy.delete(e.pointerId)) sync(); });
+const MAP = {};
+[..."QWERTYUIASDFGHJK"].forEach((c, i) => { MAP["Key" + c] = WH[i]; });
+[..."1234567890"].forEach((c, i) => { MAP["Digit" + c] = BL[i]; });
+addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !(e.code in MAP)) return;
+  if (!e.repeat) { keysBy.set(e.code, MAP[e.code]); sync(); }
+});
+addEventListener("keyup", (e) => { if (keysBy.has(e.code)) setTimeout(() => { keysBy.delete(e.code); sync(); }, 25); });
+addEventListener("blur", () => { keysBy.clear(); btnBy.clear(); sync(); });
+
+$("big").addEventListener("click", () => {
+  const on = document.body.classList.toggle("big");
+  $("big").textContent = on ? "Show the synth" : "Big picture"; $("big").setAttribute("aria-pressed", on);
+});
+$("go").addEventListener("click", async () => {
+  $("go").disabled = true; $("go").textContent = "Waking up"; say("");
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 44100, latencyHint: "interactive" });
+    ac.resume();
+    let node;
+    try {
+      const u = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
+      await ac.audioWorklet.addModule(u).catch(() => ac.audioWorklet.addModule("worklet.js"));
+      node = new AudioWorkletNode(ac, "lw", { numberOfInputs: 0, outputChannelCount: [2] });
+      node.port.onmessage = (e) => onMsg(e.data);
+      out = (m) => node.port.postMessage(m);
+      window.lwMode = "worklet";
+    } catch (err) { console.info("page mode: " + err);  // no worklets here: the page runs it itself
+      const g = makeEngine(onMsg);
+      let c = 0;
+      node = ac.createScriptProcessor(1024, 0, 2);
+      node.onaudioprocess = (e) => { if (!g.up) return; g.run(e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1), 1024); g.frame(); c++; };
+      out = (m) => g.on(m);
+      window.lwMode = "page";
+    }
+    node.connect(ac.destination);
+    let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+    const up = new Promise((r, x) => { ready = r; setTimeout(() => x(new Error("it took too long")), 15000); });
+    send({ t: "load", wasm: Uint8Array.from(atob(WASM), (c) => c.charCodeAt(0)).buffer, store, master });
+    await up;
+    $("start").hidden = true;
+  } catch (e) {
+    $("go").disabled = false; $("go").textContent = "Switch on"; out = null;
+    say("It could not start: " + (e.message || e) + ". Try Chrome, Edge or Safari.");
+  }
+});
+document.addEventListener("visibilitychange", () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+}
+</script>
+</body>
+</html>

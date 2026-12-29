@@ -1,0 +1,224 @@
+master 4096
+wait 1000
+wav w0.wav
+key 0 down
+wait 900
+key 0 up
+wavstop
+wait 6000
+wav w2.wav
+key 2 down
+wait 900
+key 2 up
+wavstop
+wait 6000
+wav w4.wav
+key 4 down
+wait 900
+key 4 up
+wavstop
+wait 6000
+wav w6.wav
+key 6 down
+wait 900
+key 6 up
+wavstop
+wait 6000
+wav w7.wav
+key 7 down
+wait 900
+key 7 up
+wavstop
+wait 6000
+wav w9.wav
+key 9 down
+wait 900
+key 9 up
+wavstop
+wait 6000
+wav w11.wav
+key 11 down
+wait 900
+key 11 up
+wavstop
+wait 6000
+wav w12.wav
+key 12 down
+wait 900
+key 12 up
+wavstop
+wait 6000
+wav w14.wav
+key 14 down
+wait 900
+key 14 up
+wavstop
+wait 6000
+wav w16.wav
+key 16 down
+wait 900
+key 16 up
+wavstop
+wait 6000
+wav w18.wav
+key 18 down
+wait 900
+key 18 up
+wavstop
+wait 6000
+wav w19.wav
+key 19 down
+wait 900
+key 19 up
+wavstop
+wait 6000
+wav w21.wav
+key 21 down
+wait 900
+key 21 up
+wavstop
+wait 6000
+wav w23.wav
+key 23 down
+wait 900
+key 23 up
+wavstop
+wait 6000
+wav w24.wav
+key 24 down
+wait 900
+key 24 up
+wavstop
+wait 6000
+wav w26.wav
+key 26 down
+wait 900
+key 26 up
+wavstop
+wait 6000
+wav b1.wav
+key 1 down
+wait 500
+key 1 up
+wavstop
+wait 6000
+wav b3.wav
+key 3 down
+wait 500
+key 3 up
+wavstop
+wait 6000
+wav b5.wav
+key 5 down
+wait 500
+key 5 up
+wavstop
+wait 6000
+wav b8.wav
+key 8 down
+wait 500
+key 8 up
+wavstop
+wait 6000
+wav b10.wav
+key 10 down
+wait 500
+key 10 up
+wavstop
+wait 6000
+wav b13.wav
+key 13 down
+wait 500
+key 13 up
+wavstop
+wait 6000
+wav b15.wav
+key 15 down
+wait 500
+key 15 up
+wavstop
+wait 6000
+wav b17.wav
+key 17 down
+wait 500
+key 17 up
+wavstop
+wait 6000
+wav b20.wav
+key 20 down
+wait 500
+key 20 up
+wavstop
+wait 6000
+wav b22.wav
+key 22 down
+wait 500
+key 22 up
+wavstop
+wait 6000
+wav b25.wav
+key 25 down
+wait 500
+key 25 up
+wavstop
+wait 6000
+expect peak 0
+wav mash.wav
+key 0 down
+key 1 down
+key 2 down
+key 3 down
+key 4 down
+key 5 down
+key 6 down
+key 7 down
+key 8 down
+key 9 down
+key 10 down
+key 11 down
+key 12 down
+key 13 down
+key 14 down
+key 15 down
+key 16 down
+key 17 down
+key 18 down
+key 19 down
+key 20 down
+key 21 down
+key 22 down
+key 23 down
+key 24 down
+key 25 down
+key 26 down
+wait 2500
+key 0 up
+key 1 up
+key 2 up
+key 3 up
+key 4 up
+key 5 up
+key 6 up
+key 7 up
+key 8 up
+key 9 up
+key 10 up
+key 11 up
+key 12 up
+key 13 up
+key 14 up
+key 15 up
+key 16 up
+key 17 up
+key 18 up
+key 19 up
+key 20 up
+key 21 up
+key 22 up
+key 23 up
+key 24 up
+key 25 up
+key 26 up
+wait 500
+wavstop
+expect peak 0

@@ -1,0 +1,19 @@
+master 4096
+wait 4000
+wav say.wav
+key 14 down
+wait 60
+key 14 up
+wait 2500
+key 4 down
+wait 60
+key 4 up
+wait 300
+wavstop
+wait 200
+wav hold.wav
+key 9 down
+wait 2500
+key 9 up
+wait 700
+wavstop

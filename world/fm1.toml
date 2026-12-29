@@ -1,0 +1,10 @@
+name = "LITTLEWORLD"
+id_prefix = "FM-1_77"
+usb_manufacturer = "little world"
+usb_product = "LITTLE WORLD FM-1"
+o2 = ["world.c"]
+words = "words.tsv"
+tagline = "a tiny farm and road for small hands"
+repo = ""
+licence = "MPL-2.0"
+credits = ""

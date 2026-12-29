@@ -1,0 +1,33 @@
+wait 1200
+shot 01_start.png
+wait 2500
+shot 02_day.png
+key 0 down
+wait 90
+shot 03_truck.png
+wait 700
+shot 04_truck_drive.png
+key 0 up
+key 9 down
+wait 600
+shot 05_car.png
+key 9 up
+wait 1500
+key 14 down
+wait 120
+shot 06_dog.png
+wait 500
+shot 07_dogspin.png
+key 14 up
+wait 700
+key 19 down
+wait 180
+shot 08_frog.png
+wait 500
+shot 09_puff.png
+key 19 up
+key 24 down
+wait 130
+shot 10_duck.png
+key 24 up
+wait 1500

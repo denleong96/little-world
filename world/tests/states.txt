@@ -1,0 +1,115 @@
+wait 1500
+turn K2 8
+wait 2500
+expect raining 1
+key 18 down
+wait 400
+key 18 up
+shot 01_rain.png
+wait 500
+key 11 down
+wait 900
+shot 02_raincar.png
+key 11 up
+wait 1500
+turn K2 8
+turn K1 6
+wait 1700
+shot 03_dusk.png
+turn K1 6
+wait 3000
+expect night 1
+key 0 down
+wait 600
+shot 04_nighttruck.png
+key 0 up
+key 14 down
+wait 500
+shot 05_howl.png
+key 14 up
+wait 800
+key 3 down
+key 10 down
+wait 60
+key 3 up
+key 10 up
+tap FX
+wait 60
+tap PLAY
+wait 350
+shot 06_stars_fire.png
+turn K1 12
+wait 3000
+key 14 down
+key 24 down
+wait 60
+key 14 up
+key 24 up
+wait 1500
+expect chase 1
+shot 07_chase.png
+wait 3500
+key 0 down
+key 19 down
+wait 60
+key 0 up
+key 19 up
+wait 1600
+expect ride 1
+shot 08_ride.png
+wait 5000
+expect ride 0
+key 0 down
+key 4 down
+key 9 down
+key 14 down
+key 18 down
+key 23 down
+wait 500
+expect chord 1
+shot 09_dance.png
+key 0 up
+key 4 up
+key 9 up
+key 14 up
+key 18 up
+key 23 up
+wait 3000
+expect chord 0
+turn K4 6
+wait 1500
+shot 10_big.png
+turn K4 10
+wait 1500
+shot 11_small.png
+turn K4 4
+turn PRESET 3
+turn ALGO 6
+turn SELECT 4
+wait 500
+shot 12_knobs.png
+press FX
+press REC
+wait 3200
+expect capmode 1
+release FX
+release REC
+wait 200
+shot 13_cap.png
+turn SELECT -2
+wait 6500
+expect cap 4
+expect capmode 0
+wait 5000
+expect looking 1
+shot 14_look.png
+wait 135000
+expect asleep 1
+shot 15_sleep.png
+key 0 down
+wait 100
+key 0 up
+wait 3000
+expect asleep 0
+expect night 0
+shot 16_wake.png

@@ -1,0 +1,45 @@
+name: firmware
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: fm1-base, at its pinned commit
+        run: |
+          git clone -q https://github.com/charlesvestal/fm1-base "$RUNNER_TEMP/base"
+          cd "$RUNNER_TEMP/base" && git checkout -q "$(cat "$GITHUB_WORKSPACE/FM1_BASE")" && git submodule update -q --init --recursive
+          uv sync --frozen
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/base/.toolchain/downloads
+          key: tools-${{ hashFiles('FM1_BASE') }}
+      - name: The chip maker's tools, checked against the kit's lock
+        run: cd "$RUNNER_TEMP/base" && tools/setup_toolchain.sh --only jieli,ac79-sdk,zig,node,fm1-reader
+      - name: Tests, firmware, installer
+        run: |
+          set -o pipefail
+          mkdir -p out && { v=$(cat VERSION); cd "$RUNNER_TEMP/base"; W="$GITHUB_WORKSPACE/world"; O="$GITHUB_WORKSPACE/out"
+          .venv/bin/python tools/build.py "$W" --host && mkdir -p /tmp/s && for t in v2 v3 fuzz2; do "$W/build/host/littleworld_host" "$W/tests/$t.txt" /tmp/s | tail -1; done
+          .venv/bin/python tools/build.py "$W" --web
+          .venv/bin/python tools/build.py "$W" --release "$v" --no-ble
+          ls -l "$W/build"; } 2>&1 | tee out/build-log.txt || echo "BUILD FAILED" | tee -a out/build-log.txt
+          v=$(cat VERSION); cd "$RUNNER_TEMP/base"; W="$GITHUB_WORKSPACE/world"; O="$GITHUB_WORKSPACE/out"
+          p=$(ls "$W"/build/*.fwsc 2>/dev/null | head -1) && [ -n "$p" ] && { .venv/bin/python tools/make_site.py "$W" "$p" "$v" /tmp/site && .venv/bin/python "$GITHUB_WORKSPACE/tools/one_file.py" /tmp/site "$O/Install Little World on the FM-1.html" && cp "$p" "$O/"; } 2>&1 | tee -a "$O/build-log.txt"
+          for f in $(find "$W/build" -name '*.elf' -o -name '*.map' | head -4); do cp "$f" "$O/"; done; T=.toolchain/jieli/toolchain/bin; ls $T | head -50 >> "$O/build-log.txt" || true
+      - name: Hand the results over on their own branch
+        if: always()
+        run: |
+          cd out && git init -q -b installer && git config user.name build && git config user.email build@users.noreply.github.com
+          git add -A && git commit -qm "build of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" installer
