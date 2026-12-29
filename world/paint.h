@@ -96,10 +96,8 @@ PLAT_RAM_CODE __attribute__((noinline)) static void row2(uint16_t *row, int32_t 
     }
 }
 static inline __attribute__((always_inline)) int32_t fx(float v) { return (int32_t)(v * 256.0f); }
-PLAT_RAM_CODE __attribute__((noinline)) static void el(float cx, float cy, float rx, float ry, float rot, uint32_t rgb)
+PLAT_RAM_CODE __attribute__((noinline)) static void el_(float cx, float cy, float rx, float ry, float c, float s, uint32_t rgb)
 {
-    float c = 1.0f, s = 0.0f;
-    if (rot != 0.0f) { c = fm_cosf(rot); s = fm_sinf(rot); }
     float ux = rx * c, uy = rx * s, vx = -ry * s, vy = ry * c;
     float Ux = X_a * ux + X_c * uy, Uy = X_b * ux + X_d * uy, Vx = X_a * vx + X_c * vy, Vy = X_b * vx + X_d * vy;
     float X = X_a * cx + X_c * cy + X_x, Y = X_b * cx + X_d * cy + X_y;
@@ -131,9 +129,15 @@ PLAT_RAM_CODE __attribute__((noinline)) static void el(float cx, float cy, float
         }
     }
 }
+static void el(float cx, float cy, float rx, float ry, float rot, uint32_t rgb)
+{
+    float c = 1.0f, s = 0.0f;
+    if (rot != 0.0f) { c = fm_cosf(rot); s = fm_sinf(rot); }
+    PLAT_FAR(el_)(cx, cy, rx, ry, c, s, rgb);
+}
 /* a convex shape: each edge walked once down its half rows */
 static int32_t pl_l[SCR * 2], pl_r[SCR * 2];
-PLAT_RAM_CODE __attribute__((noinline)) static void poly(const float *p, uint32_t n, uint32_t rgb)      /* convex, x y pairs */
+PLAT_RAM_CODE __attribute__((noinline)) static void poly_(const float *p, uint32_t n, uint32_t rgb)      /* convex, x y pairs */
 {
     float q[32], lo = 1e9f, hi = -1e9f, xl = 1e9f, xr = -1e9f;
     int32_t y, h0, h1;
@@ -176,6 +180,7 @@ PLAT_RAM_CODE __attribute__((noinline)) static void poly(const float *p, uint32_
     for (y = h0 >> 1; y < h1 >> 1; y++)
         row2(px_ + y * SCR, pl_l[2 * y], pl_r[2 * y], pl_l[2 * y + 1], pl_r[2 * y + 1], col, full);
 }
+static void poly(const float *p, uint32_t n, uint32_t rgb) { PLAT_FAR(poly_)(p, n, rgb); }
 static void limb(float x0, float y0, float x1, float y1, float w, uint32_t rgb)     /* a thick round-ended line */
 {
     float dx = x1 - x0, dy = y1 - y0, l = dx * dx + dy * dy, k, p[8];
