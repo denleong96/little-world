@@ -1,0 +1,11 @@
+{
+  "verify": "hub-6758b606",
+  "displayname": "Little World (sounds by elevenlabs.io)",
+  "what": "A toy world for a two year old. Each pair of white keys wakes a friend on a farm, a beach or a snowy hill, from an elephant to a small red truck. The music never stops, and every note fits every other.",
+  "author": "Dennis Leong",
+  "kinds": ["other"],
+  "devices": ["m-vave-fm-1"],
+  "image": "world/docs/img/screen.png",
+  "color": "#F28C28",
+  "sounds": "licensed: ElevenLabs (elevenlabs.io), free plan, non-commercial use only"
+}
