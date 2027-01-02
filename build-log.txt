@@ -1,0 +1,94 @@
+In file included from /home/runner/work/_temp/base/lib/touch.c:6,
+                 from /home/runner/work/_temp/base/host/plat_host.c:2473:
+/home/runner/work/_temp/base/lib/sense.c: In function ‘sense_pressure’:
+/home/runner/work/_temp/base/lib/sense.c:228:33: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  228 |         rel = k->dland > k->d ? k->dland - k->d : 0u;
+      |                                 ^~~~~~~~~~~~~~~
+/home/runner/work/_temp/base/lib/sense.c:231:34: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  231 |         rel = k->v > k->floor_ ? k->v - k->floor_ : 0u;
+      |                                  ^~~~~~~~~~~~~~~~
+/home/runner/work/_temp/base/host/plat_host.c: At top level:
+/home/runner/work/_temp/base/host/plat_host.c:3059:32: warning: ‘sim_loop_last’ defined but not used [-Wunused-variable]
+ 3059 | static uint32_t sim_stall_end, sim_loop_last, sim_loop_gap;
+      |                                ^~~~~~~~~~~~~
+/home/runner/work/_temp/base/host/plat_host.c:299:47: warning: ‘host_busy_left’ defined but not used [-Wunused-variable]
+  299 | static int host_busy_n = -1, host_bta_n = -1, host_busy_left;
+      |                                               ^~~~~~~~~~~~~~
+/home/runner/work/_temp/base/host/plat_host.c:299:12: warning: ‘host_busy_n’ defined but not used [-Wunused-variable]
+  299 | static int host_busy_n = -1, host_bta_n = -1, host_busy_left;
+      |            ^~~~~~~~~~~
+/home/runner/work/_temp/base/host/plat_host.c:297:30: warning: ‘host_sec_us’ defined but not used [-Wunused-variable]
+  297 | static int host_cmd_us = -1, host_sec_us = -1, host_erase_us = -1;
+      |                              ^~~~~~~~~~~
+/home/runner/work/_temp/base/host/plat_host.c:297:12: warning: ‘host_cmd_us’ defined but not used [-Wunused-variable]
+  297 | static int host_cmd_us = -1, host_sec_us = -1, host_erase_us = -1;
+      |            ^~~~~~~~~~~
+font T: BarlowSemiCondensed-SemiBold.ttf 10px h 12, digit adv 5, 3600 B
+font XS: BarlowSemiCondensed-SemiBold.ttf 12px h 15, digit adv 6, 7005 B
+font S: BarlowSemiCondensed-Medium.ttf 15px h 16, digit adv 7, 8576 B
+font B: BarlowSemiCondensed-Bold.ttf 15px h 16, digit adv 8, 8752 B
+font M: BarlowSemiCondensed-SemiBold.ttf 23px h 24, digit adv 12, 11832 B
+font L: BarlowSemiCondensed-Bold.ttf 31px h 32, digit adv 16, 19776 B
+font set barlow: 60782 B (approx)
+words: 3 own + 51 common -> /home/runner/work/little-world/little-world/world/web/words/95a41ce197.json (1059 B)
+host     /home/runner/work/little-world/little-world/world/build/host/littleworld_host
+host: 260176 ms simulated, 16261 blits, render 0.1% of real time (host CPU)
+host: 225282 ms simulated, 14081 blits, render 0.1% of real time (host CPU)
+host: 1547246 ms simulated, 96703 blits, render 0.4% of real time (host CPU)
+font T: BarlowSemiCondensed-SemiBold.ttf 10px h 12, digit adv 5, 3600 B
+font XS: BarlowSemiCondensed-SemiBold.ttf 12px h 15, digit adv 6, 7005 B
+font S: BarlowSemiCondensed-Medium.ttf 15px h 16, digit adv 7, 8576 B
+font B: BarlowSemiCondensed-Bold.ttf 15px h 16, digit adv 8, 8752 B
+font M: BarlowSemiCondensed-SemiBold.ttf 23px h 24, digit adv 12, 11832 B
+font L: BarlowSemiCondensed-Bold.ttf 31px h 32, digit adv 16, 19776 B
+font set barlow: 60782 B (approx)
+words: 3 own + 51 common -> /home/runner/work/little-world/little-world/world/web/words/95a41ce197.json (1059 B)
+emu      parts: resample
+emu      /home/runner/work/little-world/little-world/world/build/emu  (362574 B wasm)
+font T: BarlowSemiCondensed-SemiBold.ttf 10px h 12, digit adv 5, 3600 B
+font XS: BarlowSemiCondensed-SemiBold.ttf 12px h 15, digit adv 6, 7005 B
+font S: BarlowSemiCondensed-Medium.ttf 15px h 16, digit adv 7, 8576 B
+font B: BarlowSemiCondensed-Bold.ttf 15px h 16, digit adv 8, 8752 B
+font M: BarlowSemiCondensed-SemiBold.ttf 23px h 24, digit adv 12, 11832 B
+font L: BarlowSemiCondensed-Bold.ttf 31px h 32, digit adv 16, 19776 B
+font set barlow: 60782 B (approx)
+words: 3 own + 51 common -> /home/runner/work/little-world/little-world/world/web/words/95a41ce197.json (1059 B)
+loader: image 16048 B at 0x1c0a800, bss end 0x1c15fb0
+loader: ota.bin 13739 B
+  ok    .ram_text: 1048 insns, no calls
+  ok    app RAM code (.app_ram): 2508 B, 4 functions, 4 with the RAM code they call (.ram_text 5916 B in all)
+  ok    no 64-bit multiply inlined beside a load
+  ok    no soft-double routines (single-precision FPU only)
+  ok    image 385380 B; RAM code .ram_text 5916 B of 32768; RAM .data+.bss 44012 B of 98304; pool 275448 B of 344064
+  ok    register access: felucca-bsp only (device/, include/ and the app clean)
+parts    USB audio in, USB audio out, velocity, pressure, the screen reader  (not built in: Bluetooth MIDI, Bluetooth MIDI devices, Bluetooth audio, USB MIDI host, USB disk mode, the SD card, WiFi, the second core, screen mirroring, backup and restore, a resource region, companion services, WiFi (own stack), Ableton Link (GPL-3.0-only), WiFi access point (MODE AP), WiFi MODE JANK (open, no keys))
+app      /home/runner/work/little-world/little-world/world/build/littleworld.bin  385380 B
+loader   /home/runner/work/little-world/little-world/world/build/loader/ota.bin  13739 B
+package  /home/runner/work/little-world/little-world/world/build/littleworld-3.0.fwsc  616895 B, identity FM-1_77030000
+build    E56E9093  (FM1B_BUILD: the build a crash record names, fm1_remote.py crashes)
+about    /home/runner/work/little-world/little-world/world/build/firmware.json  (for firmware hubs)
+total 5768
+-rw-r--r-- 1 runner runner     548 Jan  2 09:59 crt0.o
+-rw-r--r-- 1 runner runner     204 Jan  2 09:59 data.bin
+drwxr-xr-x 6 runner runner    4096 Jan  2 09:59 emu
+-rw-r--r-- 1 runner runner     890 Jan  2 09:58 firmware.json
+-rw-r--r-- 1 runner runner     776 Jan  2 09:59 fm1_isr.o
+-rw-r--r-- 1 runner runner    2908 Jan  2 09:59 fm1_vec.o
+drwxr-xr-x 2 runner runner    4096 Jan  2 09:58 fonts
+drwxr-xr-x 2 runner runner    4096 Jan  2 09:59 gen
+drwxr-xr-x 3 runner runner    4096 Jan  2 09:58 host
+-rw-r--r-- 1 runner runner  616895 Jan  2 09:59 littleworld-3.0.fwsc
+-rw-r--r-- 1 runner runner  385380 Jan  2 09:59 littleworld.bin
+-rw-r--r-- 1 runner runner 3894890 Jan  2 09:59 littleworld.dis
+-rwxr-xr-x 1 runner runner  404136 Jan  2 09:59 littleworld.elf
+drwxr-xr-x 2 runner runner    4096 Jan  2 09:59 loader
+drwxr-xr-x 2 runner runner    4096 Jan  2 09:59 o2
+-rw-r--r-- 1 runner runner    5916 Jan  2 09:59 ramtext.bin
+-rw-r--r-- 1 runner runner      92 Jan  2 09:59 sizes.json
+-rw-r--r-- 1 runner runner     534 Jan  2 09:59 store_probe.ll
+-rw-r--r-- 1 runner runner  379260 Jan  2 09:59 text.bin
+-rw-r--r-- 1 runner runner  150560 Jan  2 09:59 unity.o
+drwxr-xr-x 5 runner runner    4096 Jan  2 09:59 zig-cache
+site: /tmp/site: index.html, install/ (FM-1_77030000), emu/, words/, firmware/littleworld-3.0.fwsc (616895 B)
+/home/runner/work/little-world/little-world/out/Install Little World on the FM-1.html 881 KB FM-1_77030000
+objdump: .toolchain/jieli/toolchain/pi32v2/bin/objdump
