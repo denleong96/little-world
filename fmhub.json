@@ -1,11 +1,15 @@
 {
   "verify": "hub-6758b606",
-  "displayname": "Little World (sounds by elevenlabs.io)",
-  "what": "A toy world for a two year old. Each pair of white keys wakes a friend on a farm, a beach or a snowy hill, from an elephant to a small red truck. The music never stops, and every note fits every other.",
+  "displayname": "Little World",
+  "what": "Little World is a musical toy for the M-VAVE FM-1, made for toddlers. Pairs of white keys wake friends on a farm, at the beach or on a snowy hill, and every note fits. Voices and sound effects generated with ElevenLabs, used with permission.",
   "author": "Dennis Leong",
-  "kinds": ["other"],
-  "devices": ["m-vave-fm-1"],
+  "kinds": [
+    "other"
+  ],
+  "devices": [
+    "m-vave-fm-1"
+  ],
   "image": "world/docs/img/screen.png",
   "color": "#F28C28",
-  "sounds": "licensed: ElevenLabs (elevenlabs.io), free plan, non-commercial use only"
+  "sounds": "licensed: ElevenLabs, permission granted to Dennis Leong"
 }
